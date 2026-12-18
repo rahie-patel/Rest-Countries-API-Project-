@@ -1,5 +1,30 @@
 {
   "dependencies": {
     "bootstrap": "^5.3.9"
-  }
+  },
+  "name": "rest-countries-api-with-color-theme-switcher",
+  "version": "1.0.0",
+  "description": "![Design preview for the REST Countries API with color theme switcher coding challenge](preview.jpg)",
+  "main": "index.js",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rahie-patel/Rest-Countries-API-Project-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rahie-patel/Rest-Countries-API-Project-/issues"
+  },
+  "homepage": "https://github.com/rahie-patel/Rest-Countries-API-Project-#readme"
 }
