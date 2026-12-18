@@ -81,9 +81,7 @@ async function fetchCountries(): Promise<Country[]> {
 async function displayCountries(countries:Country[]): void {
     const cardsContainer = document.getElementById("country-cards");
     if (!cardsContainer) return;
-
-    try {
-        const countries = await fetchCountries();
+        
 
         cardsContainer.replaceChildren();
 
@@ -119,9 +117,7 @@ async function displayCountries(countries:Country[]): void {
 
             cardsContainer.appendChild(column);
         });
-    } catch (error) {
-        console.error(error);
-    }
+    
 }
 let allCountries: Country[] = [];
 
