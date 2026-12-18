@@ -42,29 +42,6 @@ darkModeButton?.addEventListener('click', () => {
     }
 });
 
-//use query selector all for all the filter buttons
-const filterButton = document.querySelectorAll('.dropdown-item');
-//store filter button text in constant to change text when region is filtered
-const filterButtonText = document.getElementById('filter-button-text');
-//for each function to check if any button has been clicked
-filterButton.forEach((button) => {
-    button.addEventListener('click', () => {
-        //guard for filter button text, still don't understand this
-        if(!filterButtonText){
-            return;
-        }
-        //change the filter button text to whatever the button text is
-        filterButtonText.textContent = button.textContent;
-    });
-});
-//reset to default filter by region button text when the filter by region button is clicked
-const filterByRegionButton = document.getElementById('filter-by-region-button');
-filterByRegionButton?.addEventListener('click', () => {
-    if(!filterButtonText){
-        return;
-    }
-    filterButtonText.textContent = "Filter by Region";
-})
 //fetch api data 
 async function fetchCountries(): Promise<Country[]> {
     const response = await fetch("/api/countries");
@@ -131,14 +108,9 @@ async function loadCountries(): Promise<void>{
         console.error(error);
     }
 }
-    } catch (error){
-        console.error(error);
-    }
-}
 
-loadCountries();
 
-const searchInput = document.getElementById("search-bar-input");
+
 
 if (searchInput instanceof HTMLInputElement) {
     searchInput.addEventListener("input", () => {
@@ -193,3 +165,5 @@ filterButtons.forEach((button) => {
         updateFilters();
     });
 });
+
+loadCountries();
