@@ -1,8 +1,10 @@
 //connect bootstrap and external css to main.ts
+//additional imports
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./style.css";
 import sunIcon from "../design/sun-fill.svg";
 import moonIcon from "../design/moon.svg";
+import type {Country} from "./country.ts";
 
 //add functionality to dark mode button to turn page into dark mode and store in constant
 //store htmlbackground via document element
@@ -63,3 +65,17 @@ filterByRegionButton?.addEventListener('click', () => {
     }
     filterButtonText.textContent = "Filter by Region";
 })
+
+//fetch data from API
+async function fetchCountries(): Promise<void>{
+    try{
+        const response = await fetch('https://api.restcountries.com/countries/v5?q=canada',
+        { headers: { 'Authorization': '' } });
+        if (!response.ok){
+            throw new Error(`Failed to fetch products: ${response.status}`);
+        }
+        const data = await response.json();
+
+    }
+    
+}
