@@ -7,6 +7,7 @@
   "description": "![Design preview for the REST Countries API with color theme switcher coding challenge](preview.jpg)",
   "main": "index.js",
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
   },

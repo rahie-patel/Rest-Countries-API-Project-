@@ -65,5 +65,13 @@ filterByRegionButton?.addEventListener('click', () => {
     }
     filterButtonText.textContent = "Filter by Region";
 })
+//fetch api data 
+async function fetchCountries(): Promise<Country[]> {
+    const response = await fetch("/api/countries");
 
-//fetch data from API
+    if (!response.ok) {
+        throw new Error(`Failed to fetch countries: ${response.status}`);
+    }
+
+    return await response.json();
+}
