@@ -1,21 +1,41 @@
 //connect bootstrap and external css to main.ts
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./style.css";
+import sunIcon from "../design/sun-fill.svg";
+import moonIcon from "../design/moon.svg";
 
 //add functionality to dark mode button to turn page into dark mode and store in constant
 //store htmlbackground via document element
 const darkModeButton = document.getElementById('dark-mode-button');
 const htmlBackground = document.documentElement;
+//store text of background toggle button into constant
+const toggleBackgroundText = document.getElementById('theme-label');
+const buttonImage = document.getElementById('button-img');
+
 
 //create event listener to dark mode button
 darkModeButton?.addEventListener('click', () => {
+    //guard for toggle button, not sure why this is needed but used AI to help for this
+    if(!toggleBackgroundText) {
+    return;
+    }
+    //guard for image switch, not sure why this is needed
+    if(!(buttonImage instanceof HTMLImageElement)){
+        return
+    }
     //store html current background in constant to tell if background is light or dark
     const currentTheme = htmlBackground.getAttribute('data-bs-theme');
     //conditional to check what current theme is 
     if(currentTheme === 'light'){
     //set html background to dark if current theme is white
         htmlBackground.setAttribute('data-bs-theme', 'dark');
+        //change button toggle text to opposite when switched
+        toggleBackgroundText.textContent = 'Light Mode';
+        //change image to sun
+        buttonImage.src = sunIcon;
     } else if(currentTheme === 'dark'){
         htmlBackground.setAttribute('data-bs-theme', 'light');
+        toggleBackgroundText.textContent = 'Dark Mode';
+        buttonImage.src = moonIcon;
     }
 });
