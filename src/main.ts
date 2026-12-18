@@ -55,3 +55,11 @@ filterButton.forEach((button) => {
         filterButtonText.textContent = button.textContent;
     });
 });
+//reset to default filter by region button text when the filter by region button is clicked
+const filterByRegionButton = document.getElementById('filter-by-region-button');
+filterByRegionButton?.addEventListener('click', () => {
+    if(!filterButtonText){
+        return;
+    }
+    filterButtonText.textContent = "Filter by Region";
+})
