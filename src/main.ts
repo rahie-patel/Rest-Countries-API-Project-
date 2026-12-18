@@ -67,15 +67,3 @@ filterByRegionButton?.addEventListener('click', () => {
 })
 
 //fetch data from API
-async function fetchCountries(): Promise<void>{
-    try{
-        const response = await fetch('https://api.restcountries.com/countries/v5?q=canada',
-        { headers: { 'Authorization': '' } });
-        if (!response.ok){
-            throw new Error(`Failed to fetch products: ${response.status}`);
-        }
-        const data = await response.json();
-
-    }
-    
-}
