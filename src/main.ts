@@ -76,18 +76,16 @@ async function fetchCountries(): Promise<Country[]> {
     return await response.json();
 }
 
-//generate copies and populate country cards with API data
-const cardsContainer = document.getElementById("country-cards");
 
 //used AI for this part had no clue how to go about this part
-async function displayCountries() {
-    const container = document.getElementById("country-cards");
-    if (!container) return;
+async function displayCountries(countries:Country[]): void {
+    const cardsContainer = document.getElementById("country-cards");
+    if (!cardsContainer) return;
 
     try {
         const countries = await fetchCountries();
 
-        container.replaceChildren();
+        cardsContainer.replaceChildren();
 
         countries.forEach((country) => {
             const column = document.createElement("div");
@@ -119,10 +117,34 @@ async function displayCountries() {
             region.textContent = country.region;
             capital.textContent = country.capitals[0]?.name ?? "N/A";
 
-            container.appendChild(column);
+            cardsContainer.appendChild(column);
         });
     } catch (error) {
         console.error(error);
     }
 }
-displayCountries();
+let allCountries: Country[] = [];
+
+async function loadCountries(): Promise<void>{
+    try{
+        allCountries = await fetchCountries();
+        displayCountries(allCountries);
+    } catch (error){
+        console.error(error);
+    }
+}
+
+loadCountries();
+
+const searchInput = document.getElementById("search-bar-input");
+
+if(searchInput instanceof HTMLInputElement){
+    searchInput.addEventListener("input", () =>{
+        const searchText = searchInput.value.toLowerCase().trim();
+
+        const matches = allCountries.filter((country) =>
+            country.names.common.toLowerCase().includes(searchText)
+    );
+    displayCountries(matches);
+    });
+};
