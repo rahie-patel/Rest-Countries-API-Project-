@@ -181,4 +181,10 @@ function showCountryDetails(country: Country): void {
     countriesHome.classList.add("d-none");
     countryDetails.classList.remove("d-none");
 }
+const backButton = document.getElementById("back-button");
+
+backButton?.addEventListener("click", () => {
+    countryDetails?.classList.add("d-none");
+    countriesHome?.classList.remove("d-none");
+});
 loadCountries();
