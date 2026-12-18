@@ -75,3 +75,54 @@ async function fetchCountries(): Promise<Country[]> {
 
     return await response.json();
 }
+
+//generate copies and populate country cards with API data
+const cardsContainer = document.getElementById("country-cards");
+
+//used AI for this part had no clue how to go about this part
+async function displayCountries() {
+    const container = document.getElementById("country-cards");
+    if (!container) return;
+
+    try {
+        const countries = await fetchCountries();
+
+        container.replaceChildren();
+
+        countries.forEach((country) => {
+            const column = document.createElement("div");
+            column.className = "col";
+
+            column.innerHTML = `
+                <div class="card shadow-sm h-100">
+                    <img class="card-img-top" alt="">
+                    <div class="card-body">
+                        <h2 class="card-title fs-5 fw-bold"></h2>
+                        <p><strong>Population:</strong> <span class="population"></span></p>
+                        <p><strong>Region:</strong> <span class="region"></span></p>
+                        <p><strong>Capital:</strong> <span class="capital"></span></p>
+                    </div>
+                </div>
+            `;
+
+            const title = column.querySelector("h2");
+            const flag = column.querySelector("img");
+            const population = column.querySelector(".population");
+            const region = column.querySelector(".region");
+            const capital = column.querySelector(".capital");
+
+            if (!title || !flag || !population || !region || !capital) return;
+
+            title.textContent = country.names.common;
+            flag.src = country.flag.url_svg;
+            population.textContent = country.population.toLocaleString();
+            region.textContent = country.region;
+            capital.textContent = country.capitals[0]?.name ?? "N/A";
+
+            container.appendChild(column);
+        });
+    } catch (error) {
+        console.error(error);
+    }
+}
+displayCountries();
