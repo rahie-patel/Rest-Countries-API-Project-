@@ -112,19 +112,7 @@ async function loadCountries(): Promise<void>{
 
 
 
-if (searchInput instanceof HTMLInputElement) {
-    searchInput.addEventListener("input", () => {
-        const searchText = searchInput.value.toLowerCase().trim();
 
-        const cards = document.querySelectorAll<HTMLElement>("#country-cards > .col");
-
-        cards.forEach((card) => {
-            const name = card.querySelector("h2")?.textContent?.toLowerCase() ?? "";
-
-            card.classList.toggle("d-none", !name.includes(searchText));
-        });
-    });
-}
 
 const searchInput = document.getElementById("search-bar-input");
 const filterButtonText = document.getElementById("filter-button-text");
