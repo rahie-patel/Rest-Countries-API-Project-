@@ -43,16 +43,20 @@
             <!--Container for filter by region bar-->
             <div class = "dropdown col-lg-2 col-6 ">
                 <!--Button for dropdown with caret down image for dropdown visibility-->
-                <button type = "button" id= "filter-by-region-button" aria-expanded="false" data-bs-toggle="dropdown" class ="d-flex align-items-center justify-content-between position-relative bg-body border-0 shadow-sm text-start w-100 rounded-2 py-4 px-4">Filter by Region<img id = "dropdown-arrow" alt="" src="/design/caret-down.svg" ></button>
+                <button type = "button" id= "filter-by-region-button" aria-expanded="false" data-bs-toggle="dropdown" class ="d-flex align-items-center justify-content-between position-relative bg-body border-0 shadow-sm text-start w-100 rounded-2 py-4 px-4">
+                    <!--Span to seperate text of filter button from dropdown arrow image to change to filtered region via DOM-->
+                    <span id="filter-button-text">Filter by Region</span>
+                    <img id = "dropdown-arrow" alt="" src="/design/caret-down.svg" >
+                </button>
                     <!--Dropdown unordered list for each continent-->
-                    <ul class = "dropdown-menu w-100 px-3 py-3">
-                        <!--Make each list item a button that can be filtered by continent-->
-                        <li><button type = "button" class="dropdown-item">Africa</button></li>
-                        <li><button type = "button" class="dropdown-item">America</button></li>
-                        <li><button type = "button" class="dropdown-item">Asia</button></li>
-                        <li><button type = "button" class="dropdown-item">Europe</button></li>
-                        <li><button type = "button" class="dropdown-item">Oceania</button></li>
-                    </ul>
+                <ul class = "dropdown-menu w-100 px-3 py-3">
+                    <!--Make each list item a button that can be filtered by continent-->
+                    <li><button type = "button" class="dropdown-item">Africa</button></li>
+                    <li><button type = "button" class="dropdown-item">America</button></li>
+                    <li><button type = "button" class="dropdown-item">Asia</button></li>
+                    <li><button type = "button" class="dropdown-item">Europe</button></li>
+                    <li><button type = "button" class="dropdown-item">Oceania</button></li>
+                </ul>
             </div>
         </div>
     </main>

@@ -39,3 +39,19 @@ darkModeButton?.addEventListener('click', () => {
         buttonImage.src = moonIcon;
     }
 });
+
+//use query selector all for all the filter buttons
+const filterButton = document.querySelectorAll('.dropdown-item');
+//store filter button text in constant to change text when region is filtered
+const filterButtonText = document.getElementById('filter-button-text');
+//for each function to check if any button has been clicked
+filterButton.forEach((button) => {
+    button.addEventListener('click', () => {
+        //guard for filter button text, still don't understand this
+        if(!filterButtonText){
+            return;
+        }
+        //change the filter button text to whatever the button text is
+        filterButtonText.textContent = button.textContent;
+    });
+});
