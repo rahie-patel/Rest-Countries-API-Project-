@@ -103,6 +103,7 @@ function displayCountries(countries:Country[]): void {
 }
 let allCountries: Country[] = [];
 
+//used AI for this part had no idea what i was doing
 async function loadCountries(): Promise<void>{
     try{
 
