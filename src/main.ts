@@ -54,7 +54,7 @@ async function fetchCountries(): Promise<Country[]> {
 }
 
 
-//used AI for this part had no clue how to go about this part
+
 function displayCountries(countries:Country[]): void {
     const cardsContainer = document.getElementById("country-cards");
     if (!cardsContainer) return;
