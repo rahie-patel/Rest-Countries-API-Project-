@@ -31,6 +31,7 @@
         </header>
     </div>
     <main>
+        <div id ="countries-home">
         <!--Container for search bar to handle padding and margins and filter by region bar-->
         <div class = "d-flex  flex-column flex-lg-row gap-3 container-fluid px-5 py-5 justify-content-between">
             <!--div to control width of input for both mobile and desktop-->
@@ -79,6 +80,31 @@
                 </div>
             </div>
         </div>
-    </main>
+        </div>
+        </div> <!-- Closes countries-home -->
+<!--create internal country details for cards, hide using d-none until connected to typescript-->
+    <section id="country-details" class="container-fluid px-5 py-5 d-none">
+
+        <button id="back-button" type="button"
+            class="btn bg-body border-0 shadow-sm px-4 mb-5">
+            ← Back
+        </button>
+
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <img id="detail-flag" class="img-fluid" alt="">
+            </div>
+
+            <div class="col-lg-6">
+                <h2 id="detail-name" class="fw-bold"></h2>
+
+                <p><strong>Population:</strong> <span id="detail-population"></span></p>
+                <p><strong>Region:</strong> <span id="detail-region"></span></p>
+                <p><strong>Capital:</strong> <span id="detail-capital"></span></p>
+            </div>
+        </div>
+    </section>
+
+</main>
 </body>
 </html>

@@ -70,7 +70,9 @@ function displayCountries(countries:Country[]): void {
                 <div class="card shadow-sm h-100">
                     <img class="card-img-top" alt="">
                     <div class="card-body">
-                        <h2 class="card-title fs-5 fw-bold"></h2>
+                        <h2 class="card-title fs-5 fw-bold">
+                        <button type="button" class="btn btn-link text-body text-decoration-none p-0 country-open"></button>
+<                       /h2>
                         <p><strong>Population:</strong> <span class="population"></span></p>
                         <p><strong>Region:</strong> <span class="region"></span></p>
                         <p><strong>Capital:</strong> <span class="capital"></span></p>
@@ -78,7 +80,7 @@ function displayCountries(countries:Country[]): void {
                 </div>
             `;
 
-            const title = column.querySelector("h2");
+            const title = column.querySelector(".country-open");
             const flag = column.querySelector("img");
             const population = column.querySelector(".population");
             const region = column.querySelector(".region");
@@ -87,6 +89,9 @@ function displayCountries(countries:Country[]): void {
             if (!title || !flag || !population || !region || !capital) return;
 
             title.textContent = country.names.common;
+            title.addEventListener("click", () => {
+            showCountryDetails(country);
+            });
             flag.src = country.flag.url_svg;
             population.textContent = country.population.toLocaleString();
             region.textContent = country.region;
@@ -153,5 +158,27 @@ filterButtons.forEach((button) => {
         updateFilters();
     });
 });
+const countriesHome = document.getElementById("countries-home");
+const countryDetails = document.getElementById("country-details");
 
+function showCountryDetails(country: Country): void {
+    const name = document.getElementById("detail-name");
+    const flag = document.getElementById("detail-flag");
+    const population = document.getElementById("detail-population");
+    const region = document.getElementById("detail-region");
+    const capital = document.getElementById("detail-capital");
+
+    if (!countriesHome || !countryDetails || !name ||
+        !(flag instanceof HTMLImageElement) ||
+        !population || !region || !capital) return;
+
+    name.textContent = country.names.common;
+    flag.src = country.flag.url_svg;
+    population.textContent = country.population.toLocaleString();
+    region.textContent = country.region;
+    capital.textContent = country.capitals[0]?.name ?? "N/A";
+
+    countriesHome.classList.add("d-none");
+    countryDetails.classList.remove("d-none");
+}
 loadCountries();
