@@ -72,7 +72,7 @@ function displayCountries(countries:Country[]): void {
                     <div class="card-body">
                         <h2 class="card-title fs-5 fw-bold">
                         <button type="button" class="btn btn-link text-body text-decoration-none p-0 country-open"></button>
-<                       /h2>
+                       </h2>
                         <p><strong>Population:</strong> <span class="population"></span></p>
                         <p><strong>Region:</strong> <span class="region"></span></p>
                         <p><strong>Capital:</strong> <span class="capital"></span></p>
