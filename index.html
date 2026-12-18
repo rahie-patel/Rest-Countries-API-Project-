@@ -29,6 +29,24 @@
             </div>
         </header>
     </div>
-    
+    <main>
+        <!--Container for search bar to handle padding and margins and filter by region bar-->
+        <div class = "d-flex  flex-column flex-lg-row gap-3 container-fluid px-5 py-5 justify-content-between">
+            <!--div to control width of input for both mobile and desktop-->
+            <div class ="col-lg-4 col-12 position-relative">
+                <!--Search icon image-->
+                <img src = "/design/search.svg" alt = "" class = "position-absolute top-50 translate-middle-y start-0 ms-3">
+                 <!--Input bar to search for country-->
+                <input id="search-bar-input" type="search" placeholder= "Search for a country..." class= "border-0 shadow-sm form-control rounded-2 py-4 px-5">
+            </div>
+            <!--Container for filter by region bar-->
+            <div class = "col-lg-2 col-6 ">
+                <!--Button for dropdown with caret down image for dropdown visibility-->
+                <button id = "filter-by-region-button" class ="d-flex align-items-center justify-content-between position-relative bg-body border-0 shadow-sm text-start w-100 rounded-2 py-4 px-4">Filter by Region<img id = "dropdown-arrow" alt="" src="/design/caret-down.svg" ></button>
+                
+
+            </div>
+        </div>
+    </main>
 </body>
 </html>
