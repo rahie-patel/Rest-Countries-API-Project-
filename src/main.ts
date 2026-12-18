@@ -123,8 +123,14 @@ let allCountries: Country[] = [];
 
 async function loadCountries(): Promise<void>{
     try{
+
         allCountries = await fetchCountries();
         displayCountries(allCountries);
+        updateFilters(); // Add here
+    } catch (error) {
+        console.error(error);
+    }
+}
     } catch (error){
         console.error(error);
     }
@@ -134,13 +140,56 @@ loadCountries();
 
 const searchInput = document.getElementById("search-bar-input");
 
-if(searchInput instanceof HTMLInputElement){
-    searchInput.addEventListener("input", () =>{
+if (searchInput instanceof HTMLInputElement) {
+    searchInput.addEventListener("input", () => {
         const searchText = searchInput.value.toLowerCase().trim();
 
-        const matches = allCountries.filter((country) =>
-            country.names.common.toLowerCase().includes(searchText)
-    );
-    displayCountries(matches);
+        const cards = document.querySelectorAll<HTMLElement>("#country-cards > .col");
+
+        cards.forEach((card) => {
+            const name = card.querySelector("h2")?.textContent?.toLowerCase() ?? "";
+
+            card.classList.toggle("d-none", !name.includes(searchText));
+        });
     });
-};
+}
+
+const searchInput = document.getElementById("search-bar-input");
+const filterButtonText = document.getElementById("filter-button-text");
+const filterButtons = document.querySelectorAll(".dropdown-item");
+
+let selectedRegion = "";
+
+function updateFilters(): void {
+    const searchText = searchInput instanceof HTMLInputElement
+        ? searchInput.value.toLowerCase().trim()
+        : "";
+
+    const cards = document.querySelectorAll<HTMLElement>("#country-cards > .col");
+
+    cards.forEach((card) => {
+        const name = card.querySelector("h2")?.textContent?.toLowerCase() ?? "";
+        const region = card.querySelector(".region")?.textContent?.trim() ?? "";
+
+        const matchesSearch = name.includes(searchText);
+        const matchesRegion = selectedRegion === "" || region === selectedRegion;
+
+        card.classList.toggle("d-none", !matchesSearch || !matchesRegion);
+    });
+}
+
+searchInput?.addEventListener("input", updateFilters);
+
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const region = button.textContent?.trim() ?? "";
+
+        selectedRegion = region === "All Regions" ? "" : region;
+
+        if (filterButtonText) {
+            filterButtonText.textContent = selectedRegion || "Filter by Region";
+        }
+
+        updateFilters();
+    });
+});
